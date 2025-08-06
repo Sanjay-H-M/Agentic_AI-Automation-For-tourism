@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Brain, Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,7 +38,14 @@ export default function Header() {
             }} className="text-muted-foreground hover:text-primary transition-colors">
               Support
             </button>
-            <Button onClick={() => alert('Sign In feature coming soon! For now, you can start planning your trip without an account.')}>Sign In</Button>
+            <SignedOut>
+              <SignInButton mode="modal">
+                <Button>Sign In</Button>
+              </SignInButton>
+            </SignedOut>
+            <SignedIn>
+              <UserButton afterSignOutUrl="/" />
+            </SignedIn>
           </nav>
           
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -71,10 +79,16 @@ export default function Header() {
                 }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   Support
                 </button>
-                <Button className="w-full" onClick={() => {
-                  setIsOpen(false);
-                  alert('Sign In feature coming soon! For now, you can start planning your trip without an account.');
-                }}>Sign In</Button>
+                <SignedOut>
+                  <SignInButton mode="modal">
+                    <Button className="w-full" onClick={() => setIsOpen(false)}>Sign In</Button>
+                  </SignInButton>
+                </SignedOut>
+                <SignedIn>
+                  <div className="w-full flex justify-center" onClick={() => setIsOpen(false)}>
+                    <UserButton afterSignOutUrl="/" />
+                  </div>
+                </SignedIn>
               </div>
             </SheetContent>
           </Sheet>

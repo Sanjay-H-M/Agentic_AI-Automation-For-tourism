@@ -17,6 +17,7 @@ const features = [
     icon: Languages,
     title: "Multilingual Navigation",
     description: "Voice-guided directions in 40+ languages with real-time translation of signs and menus",
+    image: "https://images.unsplash.com/photo-1564013434775-f71db0030976?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "translation",
       original: "最寄りの地下鉄駅はどこですか？",
@@ -27,6 +28,7 @@ const features = [
     icon: Camera,
     title: "AR City Explorer",
     description: "Point your camera at any landmark to get instant information, reviews, and recommendations",
+    image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "ar",
       landmark: "Tokyo Tower",
@@ -37,6 +39,7 @@ const features = [
     icon: Shield,
     title: "Smart Safety Monitor",
     description: "24/7 safety monitoring with emergency contacts and real-time location sharing",
+    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "safety",
       status: "Safe Area",
@@ -48,6 +51,7 @@ const features = [
     icon: CloudSun,
     title: "Weather-Smart Planning",
     description: "AI adjusts your itinerary based on real-time weather and suggests alternative activities",
+    image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "weather",
       alert: "Rain expected at Mt. Fuji tomorrow",
@@ -58,6 +62,7 @@ const features = [
     icon: Leaf,
     title: "Carbon Optimizer",
     description: "Real-time carbon footprint tracking with eco-friendly alternatives and offset options",
+    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "carbon",
       footprint: "2.1 tons CO2",
@@ -69,6 +74,7 @@ const features = [
     icon: Brain,
     title: "Predictive Rebooking",
     description: "AI monitors for delays, cancellations, and better deals, automatically rebooking when beneficial",
+    image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
     demo: {
       type: "rebooking",
       action: "Flight upgraded to earlier departure",
@@ -96,12 +102,23 @@ export default function SmartFeatures() {
               key={index} 
               className="bg-travel-neutral-700 border-travel-neutral-600 text-white hover:bg-travel-neutral-600 transition-colors card-hover"
             >
-              <CardContent className="p-8 text-center">
-                <div className="bg-primary rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
-                  <feature.icon className="h-6 w-6" />
-                </div>
-                <h3 className="font-semibold text-xl mb-4">{feature.title}</h3>
-                <p className="text-travel-neutral-300 text-sm mb-6">{feature.description}</p>
+              <CardContent className="p-0">
+                {feature.image && (
+                  <div className="relative h-48 overflow-hidden rounded-t-lg">
+                    <img 
+                      src={feature.image} 
+                      alt={feature.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute top-4 left-4 bg-primary rounded-full w-12 h-12 flex items-center justify-center">
+                      <feature.icon className="h-5 w-5 text-white" />
+                    </div>
+                  </div>
+                )}
+                <div className="p-6 text-center">
+                  <h3 className="font-semibold text-xl mb-4">{feature.title}</h3>
+                  <p className="text-travel-neutral-300 text-sm mb-6">{feature.description}</p>
                 
                 <Card className="bg-travel-neutral-600 border-travel-neutral-500">
                   <CardContent className="p-4">
@@ -187,6 +204,7 @@ export default function SmartFeatures() {
                     )}
                   </CardContent>
                 </Card>
+                </div>
               </CardContent>
             </Card>
           ))}
