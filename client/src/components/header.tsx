@@ -1,12 +1,26 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Brain, Menu } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
+import { SignInButton, SignUpButton, SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [location, navigate] = useLocation();
+  
+  const scrollToSection = (sectionId: string) => {
+    if (location !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -23,25 +37,24 @@ export default function Header() {
             <Link href="/plan" className="text-muted-foreground hover:text-primary transition-colors">
               Plan Trip
             </Link>
-            <button onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} className="text-muted-foreground hover:text-primary transition-colors">
+            <button onClick={() => scrollToSection('footer')} className="text-muted-foreground hover:text-primary transition-colors">
               My Trips
             </button>
-            <button onClick={() => {
-              const featuresSection = document.getElementById('features');
-              if (featuresSection) featuresSection.scrollIntoView({ behavior: 'smooth' });
-            }} className="text-muted-foreground hover:text-primary transition-colors">
+            <button onClick={() => scrollToSection('features')} className="text-muted-foreground hover:text-primary transition-colors">
               Explore
             </button>
-            <button onClick={() => {
-              const footer = document.getElementById('footer');
-              if (footer) footer.scrollIntoView({ behavior: 'smooth' });
-            }} className="text-muted-foreground hover:text-primary transition-colors">
+            <button onClick={() => scrollToSection('footer')} className="text-muted-foreground hover:text-primary transition-colors">
               Support
             </button>
             <SignedOut>
-              <SignInButton mode="modal">
-                <Button>Sign In</Button>
-              </SignInButton>
+              <div className="flex items-center space-x-2">
+                <SignUpButton mode="modal">
+                  <Button variant="outline">Sign Up</Button>
+                </SignUpButton>
+                <SignInButton mode="modal">
+                  <Button>Sign In</Button>
+                </SignInButton>
+              </div>
             </SignedOut>
             <SignedIn>
               <UserButton afterSignOutUrl="/" />
@@ -61,28 +74,31 @@ export default function Header() {
                 </Link>
                 <button onClick={() => {
                   setIsOpen(false);
-                  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                  scrollToSection('footer');
                 }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   My Trips
                 </button>
                 <button onClick={() => {
                   setIsOpen(false);
-                  const featuresSection = document.getElementById('features');
-                  if (featuresSection) featuresSection.scrollIntoView({ behavior: 'smooth' });
+                  scrollToSection('features');
                 }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   Explore
                 </button>
                 <button onClick={() => {
                   setIsOpen(false);
-                  const footer = document.getElementById('footer');
-                  if (footer) footer.scrollIntoView({ behavior: 'smooth' });
+                  scrollToSection('footer');
                 }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   Support
                 </button>
                 <SignedOut>
-                  <SignInButton mode="modal">
-                    <Button className="w-full" onClick={() => setIsOpen(false)}>Sign In</Button>
-                  </SignInButton>
+                  <div className="space-y-2">
+                    <SignUpButton mode="modal">
+                      <Button variant="outline" className="w-full" onClick={() => setIsOpen(false)}>Sign Up</Button>
+                    </SignUpButton>
+                    <SignInButton mode="modal">
+                      <Button className="w-full" onClick={() => setIsOpen(false)}>Sign In</Button>
+                    </SignInButton>
+                  </div>
                 </SignedOut>
                 <SignedIn>
                   <div className="w-full flex justify-center" onClick={() => setIsOpen(false)}>
