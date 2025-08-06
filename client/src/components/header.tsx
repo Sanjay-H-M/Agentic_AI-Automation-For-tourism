@@ -22,16 +22,22 @@ export default function Header() {
             <Link href="/plan" className="text-muted-foreground hover:text-primary transition-colors">
               Plan Trip
             </Link>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <button onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} className="text-muted-foreground hover:text-primary transition-colors">
               My Trips
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => {
+              const featuresSection = document.getElementById('features');
+              if (featuresSection) featuresSection.scrollIntoView({ behavior: 'smooth' });
+            }} className="text-muted-foreground hover:text-primary transition-colors">
               Explore
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            </button>
+            <button onClick={() => {
+              const footer = document.getElementById('footer');
+              if (footer) footer.scrollIntoView({ behavior: 'smooth' });
+            }} className="text-muted-foreground hover:text-primary transition-colors">
               Support
-            </a>
-            <Button>Sign In</Button>
+            </button>
+            <Button onClick={() => alert('Sign In feature coming soon! For now, you can start planning your trip without an account.')}>Sign In</Button>
           </nav>
           
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -42,19 +48,33 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right">
               <div className="flex flex-col space-y-4 pt-6">
-                <Link href="/plan" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/plan" className="text-muted-foreground hover:text-primary transition-colors" onClick={() => setIsOpen(false)}>
                   Plan Trip
                 </Link>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                <button onClick={() => {
+                  setIsOpen(false);
+                  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   My Trips
-                </a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                </button>
+                <button onClick={() => {
+                  setIsOpen(false);
+                  const featuresSection = document.getElementById('features');
+                  if (featuresSection) featuresSection.scrollIntoView({ behavior: 'smooth' });
+                }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   Explore
-                </a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
+                </button>
+                <button onClick={() => {
+                  setIsOpen(false);
+                  const footer = document.getElementById('footer');
+                  if (footer) footer.scrollIntoView({ behavior: 'smooth' });
+                }} className="text-muted-foreground hover:text-primary transition-colors text-left">
                   Support
-                </a>
-                <Button className="w-full">Sign In</Button>
+                </button>
+                <Button className="w-full" onClick={() => {
+                  setIsOpen(false);
+                  alert('Sign In feature coming soon! For now, you can start planning your trip without an account.');
+                }}>Sign In</Button>
               </div>
             </SheetContent>
           </Sheet>

@@ -76,6 +76,9 @@ export default function HeroSection() {
                 variant="outline"
                 size="lg"
                 className="bg-white/10 hover:bg-white/20 text-white border-white/20 font-semibold px-8 py-4 rounded-xl transition-all backdrop-blur-sm"
+                onClick={() => {
+                  alert('Demo video coming soon! For now, you can explore all features by clicking "Start Planning" to create your first trip.');
+                }}
               >
                 <Play className="mr-2 h-4 w-4" />
                 Watch Demo
